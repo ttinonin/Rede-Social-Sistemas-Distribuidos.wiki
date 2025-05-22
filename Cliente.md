@@ -118,3 +118,13 @@ export const signUp = async (username: string, email: string, password: string, 
 const newUser = await signUp(username, email, password, pfps[Math.floor(Math.random() * pfps.length)]);
 setUser(newUser);
 ```
+
+## Seguidores
+
+A funcionalidade de seguir outros usuários foi implementada de forma simples no cliente. Quando um usuário decide seguir outro, é feita uma requisição HTTP para um servidor implementado em Python, que registra a relação de follow no backend.
+
+```javascript
+export const follow = async (followerId: number|undefined, followingId: number|undefined) => {
+    const res = await api.post(`/users/${followerId}/seguir/${followingId}`);
+}
+```
