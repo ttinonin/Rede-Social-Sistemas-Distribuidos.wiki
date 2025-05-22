@@ -26,7 +26,8 @@ Para a troca de mensagens, ja existe um servidor que atua como publisher, porem 
 
 ### Envio de mensagem
 
-javascript```const payload = {
+```javascript
+const payload = {
             room_id: roomId,
             conteudo: message,
             autor_id: user.id,
