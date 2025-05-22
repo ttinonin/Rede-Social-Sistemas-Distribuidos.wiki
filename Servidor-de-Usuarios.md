@@ -10,3 +10,7 @@ Foram programadas as seguintes rotas:
 * `GET - /users/{id}` Retorna os dados de um usuário específico.
 * `PUT - /users/{id}` Atualiza os dados de um usuário.
 * `DELETE - /users/{id}` Remove um usuário do sistema.
+
+## Código Fonte
+
+O código fonte para este servidor pode ser encontrado [aqui](https://github.com/ttinonin/Rede-Social-Sistemas-Distribuidos/blob/main/server/go_social/main.go)
