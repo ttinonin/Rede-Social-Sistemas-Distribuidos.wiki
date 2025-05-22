@@ -51,7 +51,7 @@ export interface Message {
 
 ### Room
 
-Sala de conversa entre dois ou mais usuários.
+Sala de conversa entre dois usuários.
 
 ```typescript
 export interface Room {
