@@ -4,7 +4,7 @@ O cliente da rede social foi desenvolvido utilizando React, aproveitando sua fle
 
 Foram desenvolvidas algumas das seguintes rotas para a utilizacao da aplicacao:
 
-### Authenticacao
+### Autenticação
 
 ATENCAO: Por simplicidade e foco no sistema distribuído de troca de mensagens, não foram implementadas medidas de segurança como autenticação via JWT. As rotas de criação e login de usuários foram feitas de forma básica.
 
