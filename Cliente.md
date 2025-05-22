@@ -1,5 +1,3 @@
-# Cliente
-
 O cliente da rede social foi desenvolvido utilizando React, aproveitando sua flexibilidade para criar uma interface agradável e sua facilidade de comunicação com múltiplos servidores. Foram utilizadas as bibliotecas Axios e React Query para lidar com as requisições e o gerenciamento de dados.
 
 ## Rotas
