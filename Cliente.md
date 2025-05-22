@@ -22,9 +22,13 @@ ATENCAO: Por simplicidade e foco no sistema distribuído de troca de mensagens, 
 
 ## Chat
 
-Para a troca de mensagens, ja existe um servidor que atua como publisher, porem como o navegador nao e capaz de atuar como subscriber devido a limitacoes o protocolo HTTP2 e a biblioteca ZMQ, o frontend consome de um servidor que atua como gateaway para ler as mensagens em tempo real utilizando a biblioteca WebSocket, ao mesmo tempo que envia requisices para outro servidor para publicar as mensagens.
+Para a troca de mensagens em tempo real, foi adotada uma arquitetura com múltiplos servidores. Um dos servidores atua como publisher, responsável por disseminar as mensagens enviadas. No entanto, como navegadores não conseguem atuar diretamente como subscribers devido a limitações do protocolo HTTP/2 e da biblioteca ZeroMQ (ZMQ), foi necessário um intermediário.
+
+Assim, o frontend se comunica com um servidor gateway, que faz a ponte entre o WebSocket e o backend com ZMQ. Esse gateway permite que o cliente receba mensagens em tempo real via WebSocket e, ao mesmo tempo, envie mensagens para outro servidor responsável por publicá-las na rede.
 
 ### Envio de mensagem
+
+O envio de mensagens é feito através de uma requisição HTTP para o servidor publisher:
 
 ```javascript
 const payload = {
@@ -40,7 +44,9 @@ fetch(`http://127.0.0.1:9000/chat/${roomId}/messages`, {
 });
 ```
 
-### Leitura de mensagens
+### Recebimento de mensagens
+
+O recebimento das mensagens é feito via WebSocket conectado ao servidor gateway. Cada mensagem recebida possui um tópico que identifica a sala de origem, e apenas mensagens da sala atual são exibidas:
 
 ```javascript
 const socket = new WebSocket("ws://localhost:6969");
