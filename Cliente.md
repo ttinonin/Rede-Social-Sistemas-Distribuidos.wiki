@@ -93,3 +93,37 @@ export const getPosts = async (): Promise<Post[]> => {
     return response.data;
 };
 ```
+
+## Login e SignUp
+
+A implemntacao basica de authenticacao, e realizada por meio de requisicoes pra um servdor em Golang,onde podemos criar um usuario novo, e entrar como um usuario existente. Apos a autenticacao os dados do usuario sao salvos em um conexto com um hook personalizado, para pordermos acessar facilment informacoes sobre quem esta logado.
+
+```javascript
+export const singIn = async(username: string, password: string): Promise<User> => {
+    const res = await userApi.post<User>("/users/login", { 
+        username, 
+        "email": "", 
+        "senha": password,
+        "nome_completo": "",
+        "bio": "",
+        "foto_perfil_url": "",
+        "data_criacao": new Date()
+    });
+    
+    return res.data;
+}
+
+export const signUp = async (username: string, email: string, password: string, pfp: string): Promise<User> => {
+
+    const res = await userApi.post<User>("/users", { 
+        username, 
+        email, 
+        "senha": password,
+        "nome_completo": "",
+        "bio": "",
+        "foto_perfil_url": pfp,
+        "data_criacao": new Date()
+    });
+    return res.data;
+};
+```
