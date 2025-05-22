@@ -37,4 +37,31 @@ fetch(`http://127.0.0.1:9000/chat/${roomId}/messages`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
-});```
+});
+```
+
+### Leitura de mensagens
+
+```javascript
+ const socket = new WebSocket("ws://localhost:6969");
+
+    socket.onopen = () => {
+        console.log("[WebSocket] Conectado");
+    };
+
+    socket.onmessage = (event) => {
+        try {
+            const data = JSON.parse(event.data); // { topic, content }
+            const mensagem = JSON.parse(data.content); // { autor_id, conteudo, timestamp }
+
+            const topicRoomId = data.topic.replace("room_", "");
+            if (topicRoomId === roomId) {
+                setRealtimeMessages((prev) => [...prev, mensagem]);
+            } else {
+                console.log("[WS] Mensagem de outra sala ignorada");
+            }
+        } catch (err) {
+            console.error("Erro ao parsear mensagem:", err);
+        }
+    };
+```
