@@ -4,11 +4,13 @@ Este é o projeto final desenvolvido para a disciplina de Sistemas Distribuídos
 
 ## Estrutura de mensagens
 
-Como temos diversos servicos que trocam mensagems entre si, aqui estao as estruturas de cada tipo de mensagem que sera trocada por todo o ciclo do projeto:
+Como o sistema envolve múltiplos serviços se comunicando entre si (por HTTP, WebSocket e ZeroMQ), é fundamental manter consistência nos formatos das mensagens. Abaixo estão os **schemas** utilizados ao longo do projeto.
 
 ### User
 
-```javascript
+Representa um usuário da plataforma.
+
+```typescript
 export interface User {
     id: number;
     username: string;
@@ -21,7 +23,9 @@ export interface User {
 
 ### Post
 
-```javascript
+Representa uma publicação feita por um usuário.
+
+```typescript
 export interface Post {
     id: string;
     titulo: string;
@@ -33,7 +37,9 @@ export interface Post {
 
 ### Message
 
-```javascript
+Mensagem trocada entre usuários em tempo real (chat).
+
+```typescript
 export interface Message {
     id: number;
     autor_id: number;
@@ -45,7 +51,9 @@ export interface Message {
 
 ### Room
 
-```javascript
+Sala de conversa entre dois ou mais usuários.
+
+```typescript
 export interface Room {
     id: number;
     nome?: string;
