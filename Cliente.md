@@ -71,3 +71,25 @@ socket.onmessage = (event) => {
     }
 };
 ```
+
+## Posts
+
+A funcionalidade de publicações (posts) foi implementada com uma arquitetura simples. As requisições são feitas diretamente para o servidor localizado em http://127.0.0.1:9000, utilizando métodos HTTP via Axios.
+
+Abaixo estão dois exemplos principais de interação com os posts: criação e listagem.
+
+```typescript
+export const createPost = async (
+    titulo: string,
+    conteudo: string, 
+    autor_id: number, 
+): Promise<Post> => {
+    const res = await api.post<Post>("/posts/", { titulo, conteudo, autor_id });
+    return res.data;
+};
+
+export const getPosts = async (): Promise<Post[]> => {
+    const response = await api.get("/posts/");
+    return response.data;
+};
+```
