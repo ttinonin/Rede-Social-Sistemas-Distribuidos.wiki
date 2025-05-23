@@ -36,4 +36,4 @@ Para cada servidor disponível, é feita uma tentativa de encaminhamento. Se um 
                 status_code=503
             )
     return {"error": "Nenhum servidor disponível"}
-```python
+```
