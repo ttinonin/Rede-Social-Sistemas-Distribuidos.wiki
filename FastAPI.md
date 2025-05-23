@@ -79,3 +79,25 @@ def send_message(room_id: str, message_sended: MessageSchema):
 ```
 
 Esse design garante persistência local das mensagens, além de integrá-las ao sistema de distribuição em tempo real via ZeroMQ.
+
+## Posts
+
+Este servidor também é responsável por armazenar posts de usuários. A lógica é simples: os posts são armazenados localmente no banco de dados e replicados para o servidor publisher via ZeroMQ, garantindo disponibilidade e escalabilidade do sistema.
+
+```python
+@router.post("/", response_model=PostResponse)
+def criar_post(post_data: PostCreate):
+    post = Post(**post_data.dict())
+    salvo = PostService.criar_post(post)
+
+    # Publica o post via ZeroMQ
+    publisher_client.publish_post({
+        "id": salvo.id,
+        "titulo": salvo.titulo,
+        "conteudo": salvo.conteudo,
+        "autor_id": salvo.autor_id,
+        "data_criacao": salvo.data_criacao.isoformat()
+    })
+
+    return salvo
+```
