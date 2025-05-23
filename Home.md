@@ -60,3 +60,77 @@ export interface Room {
     usuarios: User[];
 }
 ```
+
+## Setup e Instalação
+
+Após clonar o repositório, siga os passos abaixo para instalar as dependências e executar cada parte do sistema.
+
+### Client (Frontend)
+
+1. Acesse o diretório do cliente:
+
+```bash
+cd client
+```
+
+2. Instale os pacotes necessários:
+
+```bash
+npm install
+```
+
+3. Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+### Gateway (Chat)
+
+1. Acesse o diretório do gateway:
+
+```bash
+cd chat-gateaway
+```
+
+2. Instale as dependências:
+
+```bash
+npm install
+```
+
+### Servidores
+
+#### Instalacao
+
+1. Acesse o diretório dos servidores:
+
+```bash
+cd server
+```
+
+2. Crie o ambiente virtual:
+
+```bash
+python -m venv venv
+```
+
+3. Ative o ambiente virtual:
+
+```bash
+.\venv\Scripts\activate
+```
+
+4. Instale os módulos necessários:
+
+```bash
+pip install -r requirements.txt
+```
+
+#### Execução
+
+Ainda com o ambiente virtual ativado, execute o script para iniciar todos os serviços:
+
+```bash
+.\start_all.bat
+```
