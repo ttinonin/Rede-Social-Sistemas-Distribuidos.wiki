@@ -37,3 +37,45 @@ Para cada servidor disponível, é feita uma tentativa de encaminhamento. Se um 
             )
     return {"error": "Nenhum servidor disponível"}
 ```
+
+## Usuarios
+
+Este servidor é responsável apenas por funcionalidades relacionadas ao relacionamento entre usuários. Ele permite que um usuário siga outro e fornece a listagem de seguidores e seguidos.
+
+```python
+@router.post("/{seguidor_id}/seguir/{seguido_id}")
+def seguir_usuario(seguidor_id: int, seguido_id: int):
+    try:
+        UserService.seguir_usuario(seguidor_id, seguido_id)
+        return {"mensagem": f"Usuário {seguidor_id} agora segue o usuário {seguido_id}"}
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+```
+
+## Chat
+
+Este servidor é responsável por armazenar as mensagens trocadas em salas de conversa. Além disso, ele replica as mensagens para um servidor publisher ZMQ, permitindo que o gateway monitore e entregue mensagens em tempo real ao frontend.
+
+```python
+@router.post("/{room_id}/messages")
+def send_message(room_id: str, message_sended: MessageSchema):
+    message = Message(
+        conteudo=message_sended.conteudo,
+        autor_id=message_sended.autor_id,
+        room_id=room_id,
+    )
+
+    payload = {
+        "id": message.id,
+        "autor_id": message.autor_id,
+        "conteudo": message.conteudo,
+        "timestamp": datetime.datetime.now().isoformat(),
+        "room_id": room_id
+    }
+
+    publisher_client.publish_message(room_id, payload)
+    created = MessageService.criar_mensagem(message)
+    return {"status": "ok", "sent_to": room_id}
+```
+
+Esse design garante persistência local das mensagens, além de integrá-las ao sistema de distribuição em tempo real via ZeroMQ.
