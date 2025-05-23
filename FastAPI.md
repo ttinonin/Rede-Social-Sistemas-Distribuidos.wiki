@@ -1,4 +1,4 @@
-O backend da aplicação é construído com FastAPI (Python) e estruturado com múltiplos servidores. Existe um proxy central responsável por encaminhar as requisições para os servidores apropriados — seja para criação de usuários, posts ou envio/recebimento de mensagens.
+O backend da aplicação é construído com FastAPI (Python) e estruturado com múltiplos servidores. Existe um proxy central responsável por encaminhar as requisições para os servidores apropriados, seja para criação de usuários, posts ou envio/recebimento de mensagens.
 
 ## Proxy
 
